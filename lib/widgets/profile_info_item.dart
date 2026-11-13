@@ -1,5 +1,3 @@
-import 'dart:nativewrappers/_internal/vm/lib/ffi_patch.dart';
-
 import 'package:flutter/material.dart';
 
 class ProfileInfoItem extends StatelessWidget {
@@ -45,8 +43,8 @@ class ProfileInfoItem extends StatelessWidget {
             ': $value',
             style: TextStyle(fontSize: 18),
           ),
-          if(showEditIcon) InkWell(onTap: onEditPressed, child: Icon(Icons.edit))
-        )
+        ),
+        if(showEditIcon) InkWell(onTap: onEditPressed, child: Icon(Icons.edit))
       ],
     );
   }
