@@ -88,9 +88,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   label: 'Pengguna', 
                   value: userName, 
                   iconColor: Colors.amber,
-                  onEditPressed: () {
-                    debugPrint('Edit Button Pressed');
-                  },
                 ),
                 const SizedBox(height: 4,),
                 Divider(color: Colors.deepPurple[100],),
@@ -101,6 +98,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   value: fullName,
                   iconColor: Colors.blue,
                   showEditIcon: isSignedIn,
+                  onEditPressed: () {
+                    debugPrint('Edit Button Pressed');
+                  },
                 ),
                 const SizedBox(height: 4,),
                 Divider(color: Colors.deepPurple[100],),
