@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:wisata_candi/data/candi_data.dart';
-import 'package:wisata_candi/models/candi.dart';
-import 'package:wisata_candi/widgets/item_card.dart';
+import 'package:material_ui/material_ui.dart';
+import '../data/candi_data.dart';
+import '../models/candi.dart';
+import '../widgets/item_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -11,24 +11,24 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //TODO: 1. Appbar
-      appBar: AppBar(title: Text('Wisata Candi'),),
-      //TODO: 2. Body
+      // TODO: 1. Buat appbar dengan judul Wisata Candi
+      appBar: AppBar(title: const Text('Wisata Candi')),
+      // TODO: 2. Buat body dengan GridView.builder
       body: GridView.builder(
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
-        padding: EdgeInsets.all(8),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+        ),
+        padding: const EdgeInsets.all(8),
         itemCount: candiList.length,
         itemBuilder: (context, index) {
+          // TODO: 3. Buat ItemCard sebagai return value dari GridView.builder
           Candi candi = candiList[index];
           return ItemCard(candi: candi);
-        }
+        },
       ),
-      //TODO: 3. ItemCard as return value
     );
   }
-
 }
