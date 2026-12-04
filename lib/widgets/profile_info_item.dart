@@ -44,7 +44,7 @@ class ProfileInfoItem extends StatelessWidget {
             style: TextStyle(fontSize: 18),
           ),
         ),
-        if(showEditIcon) InkWell(onTap: onEditPressed, child: Icon(Icons.edit))
+        if(showEditIcon) Material(child: InkWell(onTap: onEditPressed, child: Icon(Icons.edit))),
       ],
     );
   }
