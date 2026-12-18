@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wisata_candi/widgets/edit_fullname_dialog.dart';
@@ -19,6 +22,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String userName = '';
   int favoriteCandiCount = 0;
   late Color iconColor;
+  String _imageFile='';
+  final picker=ImagePicker();
+
+  Future<void> _getImage(ImageSource source) async {
+    final pickedFile=await picker.pickImage(source: source);
+    SharedPreferences profile_image_path = await SharedPreferences.getInstance();
+    if(pickedFile!=null){
+      setState(() {
+        _imageFile=pickedFile.path;
+        profile_image_path.setString('stringValue', _imageFile);
+      });
+    }
+  }
+
+  void _showPicker() {
+    showModalBottomSheet(
+      context: context,
+      builder: (BuildContext context){
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              title: Text(
+                'Image Source',
+                style: TextStyle(
+                    fontWeight: FontWeight.bold
+                ),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.photo_library),
+              title: Text('Gallery'),
+              onTap: () {
+                Navigator.of(context).pop();
+                _getImage(ImageSource.gallery);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.photo_camera),
+              title: Text('Camera'),
+              onTap: () {
+                Navigator.of(context).pop();
+                _getImage(ImageSource.camera);
+              },
+            ),
+          ],
+        );
+      }
+    );
+  }                                                         
 
   // Mengambil data pengguna dari SharedPreferences
   Future<void> loadUserData() async {
@@ -204,16 +257,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                             shape: BoxShape.circle,
                           ),
-                          child: const CircleAvatar(
+                          child: CircleAvatar(
                             radius: 50,
-                            backgroundImage: AssetImage(
-                              'images/placeholder_image.png',
-                            ),
+                            backgroundImage: _imageFile.isNotEmpty
+                            ? FileImage(File(_imageFile))
+                            : const AssetImage('images/placeholder_image.png'),
                           ),
                         ),
                         if (isSignedIn)
                           IconButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              _showPicker();
+                            },
                             icon: Icon(
                               Icons.camera_alt,
                               color: Colors.deepPurple[50],
